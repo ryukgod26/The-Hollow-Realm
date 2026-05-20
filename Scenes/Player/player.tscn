@@ -1,13 +1,62 @@
-[gd_scene load_steps=2 format=3 uid="uid://db1vvyo3d5eqw"]
+[gd_scene load_steps=7 format=3 uid="uid://db1vvyo3d5eqw"]
 
 [ext_resource type="Script" uid="uid://bvp6ui3umgqe5" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
+[ext_resource type="Texture2D" uid="uid://dsuh3nhq782o0" path="res://assests/Player/Demo/ExamplePlayerSprite.png" id="2_a3d8c"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uvnfx"]
+radius = 14.0
+height = 28.0
+
+[sub_resource type="Animation" id="Animation_xpcdj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_a3d8c"]
+resource_name = "idle_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mtuoh"]
+_data = {
+&"RESET": SubResource("Animation_xpcdj"),
+&"idle_up": SubResource("Animation_a3d8c")
+}
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_uvnfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -2)
+position = Vector2(0, -7)
+shape = SubResource("CapsuleShape2D_uvnfx")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("2_a3d8c")
+hframes = 21
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_mtuoh")
+}

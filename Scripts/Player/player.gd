@@ -2,14 +2,14 @@ class_name Player
 extends CharacterBody2D
 
 var cardinal_direction := Vector2.DOWN
-
+ 
 var move_speed:float = 100
 
 func _process(delta: float) -> void:
 	var direction := Vector2.ZERO
 	
-	var direction_x := Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
-	var direction_y := Input.get_action_strength("move_up") - Input.get_action_strength("move_down")
+	direction.x = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
+	direction.y = Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
 	
 	velocity = direction * move_speed
 
